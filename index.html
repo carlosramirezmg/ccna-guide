@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCNA Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e3a5f;
+    --accent: #00d4ff;
+    --accent2: #0af5a0;
+    --accent3: #f5a623;
+    --danger: #ff4f6e;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0a0e1a 0%, #0d1f3c 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: #0a0e1a;
+    font-size: 13px;
+    letter-spacing: -1px;
+  }
+
+  .logo-text h1 {
+    font-size: 18px; font-weight: 700;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  .logo-text p { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+  .progress-bar-wrap {
+    display: flex; align-items: center; gap: 14px;
+  }
+
+  .progress-label { font-size: 12px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+
+  .progress-track {
+    width: 200px; height: 6px;
+    background: var(--surface2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 99px;
+    transition: width 0.5s ease;
+  }
+
+  /* LAYOUT */
+  .layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: calc(100vh - 81px);
+  }
+
+  /* SIDEBAR */
+  aside {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 24px 0;
+    position: sticky;
+    top: 81px;
+    height: calc(100vh - 81px);
+    overflow-y: auto;
+  }
+
+  aside::-webkit-scrollbar { width: 4px; }
+  aside::-webkit-scrollbar-track { background: transparent; }
+  aside::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+
+  .sidebar-section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--muted);
+    padding: 0 24px 10px;
+    margin-top: 20px;
+    text-transform: uppercase;
+  }
+
+  .sidebar-section-label:first-child { margin-top: 0; }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 24px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .nav-item:hover { background: var(--surface2); color: var(--text); }
+
+  .nav-item.active {
+    background: rgba(0, 212, 255, 0.08);
+    border-left-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .nav-item .nav-icon { font-size: 16px; min-width: 20px; }
+
+  .nav-item .nav-check {
+    margin-left: auto;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px;
+    transition: all 0.2s;
+  }
+
+  .nav-item.done .nav-check {
+    background: var(--accent2);
+    border-color: var(--accent2);
+    color: #0a0e1a;
+  }
+
+  /* MAIN CONTENT */
+  main {
+    padding: 40px;
+    max-width: 900px;
+  }
+
+  .page { display: none; animation: fadeIn 0.3s ease; }
+  .page.active { display: block; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* OVERVIEW CARDS */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .stat-card .stat-icon { font-size: 24px; }
+  .stat-card .stat-val { font-size: 28px; font-weight: 700; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+  .stat-card .stat-lbl { font-size: 12px; color: var(--muted); }
+
+  /* SECTION HEADER */
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .section-badge {
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(0, 212, 255, 0.1);
+    color: var(--accent);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    white-space: nowrap;
+    margin-top: 4px;
+  }
+
+  .section-title h2 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+  .section-title p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* CONTENT CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-title::before {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* TOPIC LIST */
+  .topic-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .topic-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .topic-item:hover { border-color: var(--accent); background: rgba(0, 212, 255, 0.04); }
+
+  .topic-num {
+    min-width: 28px; height: 28px;
+    border-radius: 6px;
+    background: rgba(0, 212, 255, 0.1);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .topic-info h4 { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+  .topic-info p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  .topic-weight {
+    margin-left: auto;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent3);
+    background: rgba(245, 166, 35, 0.1);
+    border: 1px solid rgba(245, 166, 35, 0.3);
+    padding: 3px 8px;
+    border-radius: 99px;
+    white-space: nowrap;
+  }
+
+  /* STUDY PLAN TABLE */
+  .plan-table { width: 100%; border-collapse: collapse; }
+  .plan-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0 16px 12px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .plan-table td {
+    padding: 12px 16px;
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .plan-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .week-badge {
+    background: rgba(0, 212, 255, 0.1);
+    color: var(--accent);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    white-space: nowrap;
+  }
+
+  .week-badge.green {
+    background: rgba(10, 245, 160, 0.1);
+    color: var(--accent2);
+    border-color: rgba(10, 245, 160, 0.2);
+  }
+
+  .week-badge.orange {
+    background: rgba(245, 166, 35, 0.1);
+    color: var(--accent3);
+    border-color: rgba(245, 166, 35, 0.2);
+  }
+
+  .week-badge.red {
+    background: rgba(255, 79, 110, 0.1);
+    color: var(--danger);
+    border-color: rgba(255, 79, 110, 0.2);
+  }
+
+  /* KEY CONCEPTS */
+  .concept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .concept-chip {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .concept-chip h5 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent2);
+  }
+
+  .concept-chip p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* SUBNET TABLE */
+  .subnet-table { width: 100%; border-collapse: collapse; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+  .subnet-table th {
+    background: rgba(0, 212, 255, 0.08);
+    color: var(--accent);
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 11px;
+  }
+  .subnet-table td { padding: 9px 14px; border-top: 1px solid var(--border); }
+  .subnet-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* CHECKLIST */
+  .checklist { display: flex; flex-direction: column; gap: 8px; }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 13px;
+  }
+
+  .check-item:hover { border-color: var(--accent2); }
+
+  .check-item.checked {
+    background: rgba(10, 245, 160, 0.05);
+    border-color: rgba(10, 245, 160, 0.3);
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  .check-box {
+    width: 20px; height: 20px;
+    border-radius: 5px;
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    color: transparent;
+    background: transparent;
+  }
+
+  .check-item.checked .check-box {
+    background: var(--accent2);
+    border-color: var(--accent2);
+    color: #0a0e1a;
+  }
+
+  /* PAGE TITLE */
+  .page-title {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    background: linear-gradient(135deg, #fff 30%, var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  .page-subtitle { font-size: 14px; color: var(--muted); margin-bottom: 32px; }
+
+  /* PROTOCOL TABLE */
+  .proto-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .proto-table th {
+    background: rgba(0, 212, 255, 0.08);
+    color: var(--accent);
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .proto-table td { padding: 11px 14px; border-top: 1px solid var(--border); }
+  .proto-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+  }
+
+  .tag-blue { background: rgba(0, 212, 255, 0.1); color: var(--accent); }
+  .tag-green { background: rgba(10, 245, 160, 0.1); color: var(--accent2); }
+  .tag-orange { background: rgba(245, 166, 35, 0.1); color: var(--accent3); }
+  .tag-red { background: rgba(255, 79, 110, 0.1); color: var(--danger); }
+
+  /* TIPS */
+  .tip-box {
+    background: rgba(10, 245, 160, 0.06);
+    border: 1px solid rgba(10, 245, 160, 0.2);
+    border-left: 3px solid var(--accent2);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .tip-box strong { color: var(--accent2); }
+
+  .warn-box {
+    background: rgba(245, 166, 35, 0.06);
+    border: 1px solid rgba(245, 166, 35, 0.2);
+    border-left: 3px solid var(--accent3);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .warn-box strong { color: var(--accent3); }
+
+  ul.content-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+
+  ul.content-list li {
+    padding-left: 18px;
+    position: relative;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  ul.content-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 12px;
+  }
+
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(0, 212, 255, 0.08);
+    color: var(--accent);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+
+  /* Mark done button */
+  .done-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    padding: 10px 20px;
+    background: rgba(10, 245, 160, 0.1);
+    border: 1px solid rgba(10, 245, 160, 0.3);
+    color: var(--accent2);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+
+  .done-btn:hover { background: rgba(10, 245, 160, 0.2); }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    header { padding: 16px 20px; }
+    .layout { grid-template-columns: 1fr; }
+    aside { position: relative; top: 0; height: auto; }
+    main { padding: 24px 20px; }
+    .overview-grid { grid-template-columns: 1fr 1fr; }
+    .concept-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">CCNA</div>
+    <div class="logo-text">
+      <h1>CCNA Study Guide</h1>
+      <p>Cisco Certified Network Associate · 200-301</p>
+    </div>
+  </div>
+  <div class="progress-bar-wrap">
+    <span class="progress-label" id="progress-label">0% complete</span>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside>
+    <div class="sidebar-section-label">Overview</div>
+    <div class="nav-item active" onclick="showPage('overview', this)">
+      <span class="nav-icon">🗺</span> Overview
+      <span class="nav-check" id="check-overview">✓</span>
+    </div>
+    <div class="nav-item" onclick="showPage('plan', this)">
+      <span class="nav-icon">📅</span> Study Plan
+      <span class="nav-check" id="check-plan"></span>
+    </div>
+
+    <div class="sidebar-section-label">Core Topics</div>
+    <div class="nav-item" onclick="showPage('networking', this)">
+      <span class="nav-icon">🌐</span> Network Fundamentals
+      <span class="nav-check" id="check-networking"></span>
+    </div>
+    <div class="nav-item" onclick="showPage('switching', this)">
+      <span class="nav-icon">🔀</span> Switching & VLANs
+      <span class="nav-check" id="check-switching"></span>
+    </div>
+    <div class="nav-item" onclick="showPage('routing', this)">
+      <span class="nav-icon">🔁</span> Routing
+      <span class="nav-check" id="check-routing"></span>
+    </div>
+    <div class="nav-item" onclick="showPage('ipv4', this)">
+      <span class="nav-icon">🔢</span> IP Addressing & Subnetting
+      <span class="nav-check" id="check-ipv4"></span>
+    </div>
+    <div class="nav-item" onclick="showPage('wan', this)">
+      <span class="nav-icon">☁️</span> WAN & Cloud
+      <span class="nav-check" id="check-wan"></span>
+    </div>
+    <div class="nav-item" onclick="showPage('security', this)">
+      <span class="nav-icon">🔒</span> Security Fundamentals
+      <span class="nav-check" id="check-security"></span>
+    </div>
+    <div class="nav-item" onclick="showPage('automation', this)">
+      <span class="nav-icon">⚙️</span> Automation & Programmability
+      <span class="nav-check" id="check-automation"></span>
+    </div>
+
+    <div class="sidebar-section-label">Tools</div>
+    <div class="nav-item" onclick="showPage('protocols', this)">
+      <span class="nav-icon">📋</span> Protocol Reference
+      <span class="nav-check" id="check-protocols"></span>
+    </div>
+    <div class="nav-item" onclick="showPage('checklist', this)">
+      <span class="nav-icon">✅</span> Exam Checklist
+      <span class="nav-check" id="check-checklist"></span>
+    </div>
+  </aside>
+
+  <main>
+
+    <!-- OVERVIEW PAGE -->
+    <div class="page active" id="page-overview">
+      <div class="page-title">CCNA 200-301</div>
+      <div class="page-subtitle">Your complete 6–8 week study roadmap for Cisco's most popular certification.</div>
+
+      <div class="overview-grid">
+        <div class="stat-card">
+          <span class="stat-icon">📝</span>
+          <div class="stat-val">120</div>
+          <div class="stat-lbl">Questions (90 min)</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">🎯</span>
+          <div class="stat-val">825</div>
+          <div class="stat-lbl">Passing score (out of 1000)</div>
+        </div>
+        <div class="stat-card">
+          <span class="stat-icon">💰</span>
+          <div class="stat-val">$330</div>
+          <div class="stat-lbl">Exam fee (USD)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Exam Domain Weights</div>
+        <div class="topic-list">
+          <div class="topic-item" onclick="showPage('networking', document.querySelector('[onclick*=networking]'))">
+            <div class="topic-num">01</div>
+            <div class="topic-info">
+              <h4>Network Fundamentals</h4>
+              <p>OSI/TCP-IP model, cables, interfaces, switching, IP connectivity basics</p>
+            </div>
+            <div class="topic-weight">20%</div>
+          </div>
+          <div class="topic-item" onclick="showPage('switching', document.querySelector('[onclick*=switching]'))">
+            <div class="topic-num">02</div>
+            <div class="topic-info">
+              <h4>Network Access (Switching & VLANs)</h4>
+              <p>VLANs, STP, EtherChannel, wireless LAN</p>
+            </div>
+            <div class="topic-weight">20%</div>
+          </div>
+          <div class="topic-item" onclick="showPage('routing', document.querySelector('[onclick*=routing]'))">
+            <div class="topic-num">03</div>
+            <div class="topic-info">
+              <h4>IP Connectivity (Routing)</h4>
+              <p>Static routes, OSPF, routing table, first-hop redundancy</p>
+            </div>
+            <div class="topic-weight">25%</div>
+          </div>
+          <div class="topic-item" onclick="showPage('ipv4', document.querySelector('[onclick*=ipv4]'))">
+            <div class="topic-num">04</div>
+            <div class="topic-info">
+              <h4>IP Services</h4>
+              <p>NAT, DHCP, DNS, NTP, SNMP, Syslog, SSH, QoS basics</p>
+            </div>
+            <div class="topic-weight">10%</div>
+          </div>
+          <div class="topic-item" onclick="showPage('security', document.querySelector('[onclick*=security]'))">
+            <div class="topic-num">05</div>
+            <div class="topic-info">
+              <h4>Security Fundamentals</h4>
+              <p>ACLs, AAA, VPNs, threats, port security, DHCP snooping</p>
+            </div>
+            <div class="topic-weight">15%</div>
+          </div>
+          <div class="topic-item" onclick="showPage('automation', document.querySelector('[onclick*=automation]'))">
+            <div class="topic-num">06</div>
+            <div class="topic-info">
+              <h4>Automation & Programmability</h4>
+              <p>SDN, REST APIs, Ansible, Puppet, JSON, YANG, NETCONF</p>
+            </div>
+            <div class="topic-weight">10%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Exam Format</div>
+        <ul class="content-list">
+          <li>Multiple choice (single and multiple answer)</li>
+          <li>Drag-and-drop matching questions</li>
+          <li>Simulation / lab tasks (configure a router or switch)</li>
+          <li>Testlet scenarios (multiple Qs based on one network diagram)</li>
+          <li>No backtracking on simulation questions once submitted</li>
+        </ul>
+      </div>
+
+      <button class="done-btn" onclick="markDone('overview', this)">✓ Mark section complete</button>
+    </div>
+
+    <!-- STUDY PLAN PAGE -->
+    <div class="page" id="page-plan">
+      <div class="page-title">Study Plan</div>
+      <div class="page-subtitle">8-week schedule targeting ~1 hour/day. Adjust to your pace.</div>
+
+      <div class="card">
+        <div class="card-title">8-Week Timeline</div>
+        <table class="plan-table">
+          <thead>
+            <tr>
+              <th>Week</th>
+              <th>Focus</th>
+              <th>Goal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="week-badge">Wk 1</span></td>
+              <td>Network Fundamentals</td>
+              <td>Understand OSI, TCP/IP, cabling, interfaces, ARP</td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">Wk 2</span></td>
+              <td>IP Addressing & Subnetting</td>
+              <td>Master VLSM, subnet math, IPv6 basics</td>
+            </tr>
+            <tr>
+              <td><span class="week-badge green">Wk 3</span></td>
+              <td>Switching & VLANs</td>
+              <td>Configure VLANs, trunks, STP, EtherChannel in Packet Tracer</td>
+            </tr>
+            <tr>
+              <td><span class="week-badge green">Wk 4</span></td>
+              <td>Routing</td>
+              <td>Static routes, OSPF v2/v3, route selection, FHRP</td>
+            </tr>
+            <tr>
+              <td><span class="week-badge orange">Wk 5</span></td>
+              <td>IP Services</td>
+              <td>DHCP, DNS, NAT, NTP, SNMP, Syslog, QoS</td>
+            </tr>
+            <tr>
+              <td><span class="week-badge orange">Wk 6</span></td>
+              <td>Security + WAN/Cloud</td>
+              <td>ACLs, AAA, port security, VPN types, SD-WAN</td>
+            </tr>
+            <tr>
+              <td><span class="week-badge red">Wk 7</span></td>
+              <td>Automation + Review</td>
+              <td>SDN, APIs, JSON; review weak areas with practice tests</td>
+            </tr>
+            <tr>
+              <td><span class="week-badge red">Wk 8</span></td>
+              <td>Exam Prep</td>
+              <td>Full practice exams, timed simulations, final review</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Daily Study Routine</div>
+        <ul class="content-list">
+          <li><strong>20 min</strong> — Read / watch lesson for today's topic</li>
+          <li><strong>20 min</strong> — Hands-on in Cisco Packet Tracer or GNS3</li>
+          <li><strong>20 min</strong> — Practice questions (aim for 10–20 per session)</li>
+          <li><strong>Weekend</strong> — Review notes, revisit wrong answers, lab challenges</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Recommended Resources</div>
+        <ul class="content-list">
+          <li><strong>Book:</strong> Official Cisco CCNA 200-301 Official Cert Guide (Wendell Odom) — the gold standard</li>
+          <li><strong>Video:</strong> Jeremy's IT Lab (free on YouTube) — extremely thorough and CCNA-specific</li>
+          <li><strong>Labs:</strong> Cisco Packet Tracer (free with Cisco Skills for All registration)</li>
+          <li><strong>Practice:</strong> Boson ExSim or Examtopics for timed practice exams</li>
+          <li><strong>Community:</strong> r/ccna on Reddit for tips, labs, and encouragement</li>
+        </ul>
+      </div>
+
+      <button class="done-btn" onclick="markDone('plan', this)">✓ Mark section complete</button>
+    </div>
+
+    <!-- NETWORK FUNDAMENTALS -->
+    <div class="page" id="page-networking">
+      <div class="section-header">
+        <span class="section-badge">20% of exam</span>
+        <div class="section-title">
+          <h2>Network Fundamentals</h2>
+          <p>The foundation of everything. Know the OSI model cold — examiners love mapping protocols to layers.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">OSI Model — 7 Layers</div>
+        <table class="proto-table">
+          <thead><tr><th>#</th><th>Layer</th><th>PDU</th><th>Key Protocols / Devices</th></tr></thead>
+          <tbody>
+            <tr><td>7</td><td>Application</td><td>Data</td><td>HTTP, HTTPS, FTP, SMTP, DNS, DHCP</td></tr>
+            <tr><td>6</td><td>Presentation</td><td>Data</td><td>SSL/TLS, JPEG, MPEG (encryption/encoding)</td></tr>
+            <tr><td>5</td><td>Session</td><td>Data</td><td>NetBIOS, RPC (session management)</td></tr>
+            <tr><td>4</td><td>Transport</td><td>Segment</td><td>TCP, UDP — ports, reliability, flow control</td></tr>
+            <tr><td>3</td><td>Network</td><td>Packet</td><td>IP, ICMP, OSPF — Routers</td></tr>
+            <tr><td>2</td><td>Data Link</td><td>Frame</td><td>Ethernet, 802.11, ARP — Switches</td></tr>
+            <tr><td>1</td><td>Physical</td><td>Bit</td><td>Cables, hubs, repeaters, RJ-45</td></tr>
+          </tbody>
+        </table>
+        <div class="tip-box" style="margin-top:16px">
+          <strong>Memory trick:</strong> "All People Seem To Need Data Processing" (Application → Physical) or reverse: "Please Do Not Throw Sausage Pizza Away"
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">TCP vs UDP</div>
+        <div class="concept-grid">
+          <div class="concept-chip">
+            <h5>TCP (Reliable)</h5>
+            <p>3-way handshake (SYN, SYN-ACK, ACK). Connection-oriented. Used by HTTP, FTP, SSH, SMTP.</p>
+          </div>
+          <div class="concept-chip">
+            <h5>UDP (Fast)</h5>
+            <p>No handshake. Connectionless. Used by DNS, DHCP, SNMP, VoIP, streaming.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Key Ethernet Concepts</div>
+        <ul class="content-list">
+          <li>MAC addresses are 48-bit, burned into NICs (OUI = first 3 bytes)</li>
+          <li>ARP maps IP → MAC address on local segment</li>
+          <li>Half-duplex uses CSMA/CD; full-duplex (most modern) does not</li>
+          <li>UTP cable categories: Cat5e (1Gbps), Cat6 (10Gbps up to 55m)</li>
+          <li>Straight-through vs. crossover cables — modern switches use Auto-MDIX</li>
+        </ul>
+      </div>
+
+      <button class="done-btn" onclick="markDone('networking', this)">✓ Mark section complete</button>
+    </div>
+
+    <!-- SWITCHING & VLANs -->
+    <div class="page" id="page-switching">
+      <div class="section-header">
+        <span class="section-badge">20% of exam</span>
+        <div class="section-title">
+          <h2>Switching & VLANs</h2>
+          <p>Heavy lab section. Spend time in Packet Tracer configuring real VLANs and STP.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">VLANs</div>
+        <ul class="content-list">
+          <li>VLANs segment broadcast domains without physical separation</li>
+          <li>Default VLAN is VLAN 1 — best practice: move management off VLAN 1</li>
+          <li>Access ports carry traffic for one VLAN; trunk ports carry multiple</li>
+          <li>802.1Q tagging adds a 4-byte tag to frames on trunk links (native VLAN is untagged)</li>
+          <li>Voice VLAN: puts phone traffic on separate VLAN even on access port</li>
+        </ul>
+        <div class="warn-box" style="margin-top:14px">
+          <strong>Common exam trap:</strong> Native VLAN mismatch between switches = connectivity issues. Both sides must agree.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Spanning Tree Protocol (STP)</div>
+        <ul class="content-list">
+          <li>Prevents Layer 2 loops by blocking redundant ports</li>
+          <li>Root bridge election: lowest Bridge ID (priority + MAC). Default priority = 32768</li>
+          <li>Port states: Blocking → Listening → Learning → Forwarding (+ Disabled)</li>
+          <li>PortFast: skips L/L states for end devices. Enable with <code>spanning-tree portfast</code></li>
+          <li>BPDU Guard: shuts port if BPDU received on PortFast port — prevents rogue switches</li>
+          <li>RSTP (802.1w): much faster convergence than classic STP</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">EtherChannel</div>
+        <ul class="content-list">
+          <li>Bundles multiple physical links into one logical link (up to 8 ports)</li>
+          <li>PAgP = Cisco proprietary (Auto/Desirable)</li>
+          <li>LACP = IEEE 802.3ad standard (Passive/Active) — preferred</li>
+          <li>All ports in the bundle must match: speed, duplex, VLAN, trunk mode</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Key IOS Commands</div>
+        <ul class="content-list">
+          <li><code>vlan 10</code> / <code>name SALES</code> — create VLAN</li>
+          <li><code>switchport mode access</code> / <code>switchport access vlan 10</code></li>
+          <li><code>switchport mode trunk</code> / <code>switchport trunk allowed vlan 10,20</code></li>
+          <li><code>spanning-tree vlan 10 priority 4096</code> — make switch root bridge</li>
+          <li><code>show vlan brief</code> / <code>show spanning-tree</code> / <code>show interfaces trunk</code></li>
+        </ul>
+      </div>
+
+      <button class="done-btn" onclick="markDone('switching', this)">✓ Mark section complete</button>
+    </div>
+
+    <!-- ROUTING -->
+    <div class="page" id="page-routing">
+      <div class="section-header">
+        <span class="section-badge">25% of exam</span>
+        <div class="section-title">
+          <h2>Routing</h2>
+          <p>The largest exam domain. Focus on OSPFv2 configuration and route selection logic.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Route Selection</div>
+        <ul class="content-list">
+          <li>Longest prefix match wins (most specific route)</li>
+          <li>If tie: lowest Administrative Distance (AD) wins</li>
+          <li>AD values: Connected=0, Static=1, EIGRP=90, OSPF=110, RIP=120, BGP=200</li>
+          <li>If same AD: lowest metric wins (OSPF uses cost = 100Mbps / interface BW)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">OSPFv2 (Single Area)</div>
+        <ul class="content-list">
+          <li>Link-state protocol — every router has full topology map</li>
+          <li>Uses Dijkstra's SPF algorithm to compute shortest path</li>
+          <li>Hello packets: 10s (broadcast) / 30s (NBMA). Dead timer = 4× Hello</li>
+          <li>Router ID: highest loopback IP, or highest active interface IP</li>
+          <li>DR/BDR election on multi-access networks (highest priority wins, then highest RID)</li>
+          <li>Area 0 = backbone area — all other areas must connect to Area 0</li>
+        </ul>
+        <div class="tip-box" style="margin-top:14px">
+          <strong>Config tip:</strong> <code>router ospf 1</code> → <code>network 10.0.0.0 0.0.0.255 area 0</code> — wildcard mask is inverse of subnet mask
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Static Routes</div>
+        <ul class="content-list">
+          <li>Syntax: <code>ip route [dest network] [mask] [next-hop or exit-interface]</code></li>
+          <li>Default route: <code>ip route 0.0.0.0 0.0.0.0 [next-hop]</code></li>
+          <li>Floating static: higher AD than dynamic route, used as backup</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">First Hop Redundancy (FHRP)</div>
+        <div class="concept-grid">
+          <div class="concept-chip">
+            <h5>HSRP (Cisco)</h5>
+            <p>Active/Standby. Virtual IP shared. Priority determines active router (default 100).</p>
+          </div>
+          <div class="concept-chip">
+            <h5>VRRP (Standard)</h5>
+            <p>Master/Backup. Similar to HSRP but open standard. Virtual MAC differs.</p>
+          </div>
+        </div>
+      </div>
+
+      <button class="done-btn" onclick="markDone('routing', this)">✓ Mark section complete</button>
+    </div>
+
+    <!-- IP ADDRESSING -->
+    <div class="page" id="page-ipv4">
+      <div class="section-header">
+        <span class="section-badge">Essential</span>
+        <div class="section-title">
+          <h2>IP Addressing & Subnetting</h2>
+          <p>You must be able to subnet quickly. Practice until you can do it in under 60 seconds per problem.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Subnet Cheat Sheet</div>
+        <table class="subnet-table">
+          <thead>
+            <tr><th>CIDR</th><th>Subnet Mask</th><th>Hosts</th><th>Increment</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>/24</td><td>255.255.255.0</td><td>254</td><td>1</td></tr>
+            <tr><td>/25</td><td>255.255.255.128</td><td>126</td><td>128</td></tr>
+            <tr><td>/26</td><td>255.255.255.192</td><td>62</td><td>64</td></tr>
+            <tr><td>/27</td><td>255.255.255.224</td><td>30</td><td>32</td></tr>
+            <tr><td>/28</td><td>255.255.255.240</td><td>14</td><td>16</td></tr>
+            <tr><td>/29</td><td>255.255.255.248</td><td>6</td><td>8</td></tr>
+            <tr><td>/30</td><td>255.255.255.252</td><td>2</td><td>4</td></tr>
+            <tr><td>/23</td><td>255.255.254.0</td><td>510</td><td>2 (3rd octet)</td></tr>
+            <tr><td>/22</td><td>255.255.252.0</td><td>1022</td><td>4 (3rd octet)</td></tr>
+          </tbody>
+        </table>
+        <div class="tip-box" style="margin-top:14px">
+          <strong>Formula:</strong> Hosts = 2ⁿ − 2 (where n = host bits). Usable = subtract network & broadcast.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Private IP Ranges (RFC 1918)</div>
+        <ul class="content-list">
+          <li>Class A: <code>10.0.0.0/8</code> (10.x.x.x)</li>
+          <li>Class B: <code>172.16.0.0/12</code> (172.16.x.x – 172.31.x.x)</li>
+          <li>Class C: <code>192.168.0.0/16</code> (192.168.x.x)</li>
+          <li>Loopback: <code>127.0.0.0/8</code></li>
+          <li>APIPA / link-local: <code>169.254.0.0/16</code></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">IPv6 Basics</div>
+        <ul class="content-list">
+          <li>128-bit address, written as 8 groups of 4 hex digits</li>
+          <li>Abbreviation: remove leading zeros; replace longest run of all-zero groups with <code>::</code> (only once)</li>
+          <li>Types: Global Unicast (2000::/3), Link-Local (FE80::/10), Multicast (FF00::/8)</li>
+          <li>No broadcast in IPv6 — uses multicast instead</li>
+          <li>NDP (Neighbor Discovery Protocol) replaces ARP</li>
+          <li>EUI-64: derives interface ID from 48-bit MAC address</li>
+        </ul>
+      </div>
+
+      <button class="done-btn" onclick="markDone('ipv4', this)">✓ Mark section complete</button>
+    </div>
+
+    <!-- WAN & CLOUD -->
+    <div class="page" id="page-wan">
+      <div class="section-header">
+        <span class="section-badge">WAN & Cloud</span>
+        <div class="section-title">
+          <h2>WAN & Cloud Basics</h2>
+          <p>Understand WAN technologies conceptually and how SD-WAN fits into modern networks.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">WAN Technologies</div>
+        <table class="proto-table">
+          <thead><tr><th>Technology</th><th>Type</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>MPLS</td><td>Private WAN</td><td>Label switching, QoS support, used by enterprises</td></tr>
+            <tr><td>Metro Ethernet</td><td>Private WAN</td><td>Extends Ethernet over carrier network</td></tr>
+            <tr><td>Internet VPN</td><td>Public / Overlay</td><td>IPsec tunnels over internet (cost-effective)</td></tr>
+            <tr><td>SD-WAN</td><td>Overlay</td><td>Software-defined, centralized control, multi-link intelligence</td></tr>
+            <tr><td>PPPoE</td><td>DSL encapsulation</td><td>PPP over Ethernet — common in DSL deployments</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Cloud & Virtualization</div>
+        <ul class="content-list">
+          <li><strong>IaaS</strong> — infrastructure (VMs, storage): AWS EC2, Azure VMs</li>
+          <li><strong>PaaS</strong> — platform (runtime, DB): Heroku, Google App Engine</li>
+          <li><strong>SaaS</strong> — software (apps): Salesforce, Office 365</li>
+          <li>Virtual switches (vSwitch) connect VMs within a hypervisor host</li>
+          <li>NFV: replacing hardware appliances with software (virtual routers, firewalls)</li>
+        </ul>
+      </div>
+
+      <button class="done-btn" onclick="markDone('wan', this)">✓ Mark section complete</button>
+    </div>
+
+    <!-- SECURITY -->
+    <div class="page" id="page-security">
+      <div class="section-header">
+        <span class="section-badge">15% of exam</span>
+        <div class="section-title">
+          <h2>Security Fundamentals</h2>
+          <p>Know ACL syntax cold — you will likely get a simulation question on this.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Access Control Lists (ACLs)</div>
+        <ul class="content-list">
+          <li>Standard ACLs (1–99): filter by source IP only — place close to destination</li>
+          <li>Extended ACLs (100–199): filter by src/dst IP, protocol, port — place close to source</li>
+          <li>ACL processing: top-down, first match wins; implicit deny all at end</li>
+          <li>Named ACLs: more readable, easier to edit individual entries</li>
+          <li>Apply with: <code>ip access-group ACL_NAME in|out</code> on interface</li>
+        </ul>
+        <div class="warn-box" style="margin-top:14px">
+          <strong>Remember:</strong> Wildcard mask in ACLs is NOT the same as subnet mask. 0 = must match, 1 = don't care.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Layer 2 Security</div>
+        <ul class="content-list">
+          <li><strong>Port Security:</strong> limits MACs per port; violation modes: shutdown, restrict, protect</li>
+          <li><strong>DHCP Snooping:</strong> validates DHCP messages; untrusted ports drop rogue DHCP offers</li>
+          <li><strong>Dynamic ARP Inspection (DAI):</strong> validates ARP packets using DHCP snooping binding table</li>
+          <li><strong>802.1X:</strong> port-based network access control — authenticates devices before network access</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">AAA & Device Access</div>
+        <ul class="content-list">
+          <li><strong>AAA:</strong> Authentication, Authorization, Accounting</li>
+          <li><strong>RADIUS:</strong> UDP 1812/1813, encrypts password only, good for network access</li>
+          <li><strong>TACACS+:</strong> TCP 49, encrypts entire packet, Cisco proprietary, preferred for device admin</li>
+          <li>Always use SSH (not Telnet) — SSH encrypts, Telnet is cleartext</li>
+          <li>Enable with: <code>transport input ssh</code> on VTY lines</li>
+        </ul>
+      </div>
+
+      <button class="done-btn" onclick="markDone('security', this)">✓ Mark section complete</button>
+    </div>
+
+    <!-- AUTOMATION -->
+    <div class="page" id="page-automation">
+      <div class="section-header">
+        <span class="section-badge">10% of exam</span>
+        <div class="section-title">
+          <h2>Automation & Programmability</h2>
+          <p>Conceptual understanding is key here — no deep coding required on the exam.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">SDN Architecture</div>
+        <ul class="content-list">
+          <li><strong>Control plane:</strong> routing decisions (moved to centralized controller in SDN)</li>
+          <li><strong>Data plane:</strong> forwarding traffic (remains in hardware)</li>
+          <li><strong>Management plane:</strong> CLI/SNMP/NETCONF access</li>
+          <li>Northbound APIs: between controller and apps (REST)</li>
+          <li>Southbound APIs: between controller and devices (OpenFlow, NETCONF)</li>
+          <li>Cisco DNA Center / APIC-EM = Cisco SDN controllers</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Configuration Management Tools</div>
+        <div class="concept-grid">
+          <div class="concept-chip">
+            <h5>Ansible</h5>
+            <p>Agentless, YAML playbooks, SSH-based. Most popular for network automation.</p>
+          </div>
+          <div class="concept-chip">
+            <h5>Puppet</h5>
+            <p>Agent-based, uses manifests (Ruby DSL), pull model.</p>
+          </div>
+          <div class="concept-chip">
+            <h5>Chef</h5>
+            <p>Agent-based, Ruby/Erlang, uses "cookbooks" and "recipes".</p>
+          </div>
+          <div class="concept-chip">
+            <h5>Terraform</h5>
+            <p>Infrastructure as code, declarative HCL, great for cloud provisioning.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Data Formats</div>
+        <ul class="content-list">
+          <li><strong>JSON:</strong> key-value pairs, most common for REST APIs, human-readable</li>
+          <li><strong>XML:</strong> verbose, hierarchical, used by NETCONF</li>
+          <li><strong>YAML:</strong> indentation-based, used by Ansible playbooks</li>
+          <li><strong>YANG:</strong> data modeling language for network config (used with NETCONF/RESTCONF)</li>
+          <li><strong>REST API methods:</strong> GET, POST, PUT, PATCH, DELETE</li>
+        </ul>
+      </div>
+
+      <button class="done-btn" onclick="markDone('automation', this)">✓ Mark section complete</button>
+    </div>
+
+    <!-- PROTOCOL REFERENCE -->
+    <div class="page" id="page-protocols">
+      <div class="page-title">Protocol Reference</div>
+      <div class="page-subtitle">Essential port numbers and protocols — memorize these for the exam.</div>
+
+      <div class="card">
+        <div class="card-title">Must-Know Ports & Protocols</div>
+        <table class="proto-table">
+          <thead><tr><th>Protocol</th><th>Port</th><th>Transport</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>FTP</td><td>20 / 21</td><td><span class="tag tag-blue">TCP</span></td><td>File transfer (data / control)</td></tr>
+            <tr><td>SSH</td><td>22</td><td><span class="tag tag-blue">TCP</span></td><td>Secure remote access</td></tr>
+            <tr><td>Telnet</td><td>23</td><td><span class="tag tag-blue">TCP</span></td><td>Remote access (cleartext — avoid!)</td></tr>
+            <tr><td>SMTP</td><td>25</td><td><span class="tag tag-blue">TCP</span></td><td>Send email</td></tr>
+            <tr><td>DNS</td><td>53</td><td><span class="tag tag-green">UDP</span> / <span class="tag tag-blue">TCP</span></td><td>Name resolution</td></tr>
+            <tr><td>DHCP</td><td>67 / 68</td><td><span class="tag tag-green">UDP</span></td><td>Dynamic IP assignment</td></tr>
+            <tr><td>TFTP</td><td>69</td><td><span class="tag tag-green">UDP</span></td><td>Simple file transfer (IOS images)</td></tr>
+            <tr><td>HTTP</td><td>80</td><td><span class="tag tag-blue">TCP</span></td><td>Web traffic</td></tr>
+            <tr><td>NTP</td><td>123</td><td><span class="tag tag-green">UDP</span></td><td>Time synchronization</td></tr>
+            <tr><td>SNMP</td><td>161 / 162</td><td><span class="tag tag-green">UDP</span></td><td>Network monitoring</td></tr>
+            <tr><td>HTTPS</td><td>443</td><td><span class="tag tag-blue">TCP</span></td><td>Secure web traffic</td></tr>
+            <tr><td>Syslog</td><td>514</td><td><span class="tag tag-green">UDP</span></td><td>Log messages</td></tr>
+            <tr><td>RADIUS</td><td>1812 / 1813</td><td><span class="tag tag-green">UDP</span></td><td>AAA (auth / accounting)</td></tr>
+            <tr><td>TACACS+</td><td>49</td><td><span class="tag tag-blue">TCP</span></td><td>AAA (device admin)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <button class="done-btn" onclick="markDone('protocols', this)">✓ Mark section complete</button>
+    </div>
+
+    <!-- EXAM CHECKLIST -->
+    <div class="page" id="page-checklist">
+      <div class="page-title">Exam Day Checklist</div>
+      <div class="page-subtitle">Click each item to check it off as you prepare.</div>
+
+      <div class="card">
+        <div class="card-title">Knowledge Checklist</div>
+        <div class="checklist" id="knowledge-checklist">
+          <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div> Can subnet any /24–/28 network in under 60 seconds</div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div> Know OSI layers and which protocols belong to each</div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div> Can configure VLANs and trunk ports on a Cisco switch</div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div> Understand STP port states and root bridge election</div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div> Can configure OSPFv2 in a single area</div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div> Know AD values for all routing protocols</div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div> Can write standard and extended ACLs</div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div> Know all port numbers (FTP, SSH, HTTP, HTTPS, DNS, DHCP, etc.)</div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div> Understand DHCP snooping, DAI, and port security</div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div> Know IPv6 address types and NDP</div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div> Understand SDN concepts (control/data/management planes)</div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div> Know REST API methods and JSON/YAML/XML differences</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Before Exam Day</div>
+        <div class="checklist">
+          <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div> Scored 80%+ on at least 2 full practice exams</div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div> Reviewed all wrong answers and understand why</div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div> Completed 5+ Packet Tracer labs (VLANs, OSPF, ACLs, NAT)</div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div> Registered at Pearson VUE and confirmed exam location/time</div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div> Brought valid government-issued photo ID</div>
+          <div class="check-item" onclick="toggleCheck(this)"><div class="check-box">✓</div> Got a good night's sleep before exam day</div>
+        </div>
+      </div>
+
+      <button class="done-btn" onclick="markDone('checklist', this)">✓ Mark section complete</button>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  const TOTAL_SECTIONS = 9;
+  const completed = new Set();
+
+  function showPage(id, el) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    if (el) el.classList.add('active');
+  }
+
+  function markDone(id, btn) {
+    completed.add(id);
+    const checkEl = document.getElementById('check-' + id);
+    if (checkEl) {
+      checkEl.textContent = '✓';
+      checkEl.parentElement.classList.add('done');
+    }
+    btn.textContent = '✓ Completed!';
+    btn.style.opacity = '0.5';
+    btn.style.cursor = 'default';
+    btn.onclick = null;
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const pct = Math.round((completed.size / TOTAL_SECTIONS) * 100);
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-label').textContent = pct + '% complete';
+  }
+
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+  }
+</script>
+</body>
+</html>
